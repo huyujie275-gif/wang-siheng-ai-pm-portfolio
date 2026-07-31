@@ -203,6 +203,36 @@ const glowHandlers = {
 
 const publicAsset = (fileName) => `${import.meta.env.BASE_URL}${fileName}`
 
+const isMobileViewportNow = () => (
+  typeof window !== 'undefined'
+  && typeof window.matchMedia === 'function'
+  && window.matchMedia('(max-width: 767px)').matches
+)
+
+function useIsMobileViewport() {
+  const [isMobileViewport, setIsMobileViewport] = useState(isMobileViewportNow)
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return undefined
+    }
+
+    const mobileQuery = window.matchMedia('(max-width: 767px)')
+    const updateViewport = () => setIsMobileViewport(mobileQuery.matches)
+
+    updateViewport()
+    mobileQuery.addEventListener?.('change', updateViewport)
+    mobileQuery.addListener?.(updateViewport)
+
+    return () => {
+      mobileQuery.removeEventListener?.('change', updateViewport)
+      mobileQuery.removeListener?.(updateViewport)
+    }
+  }, [])
+
+  return isMobileViewport
+}
+
 function CardArtwork({ type }) {
   if (type === 'advantages') {
     return (
@@ -459,6 +489,8 @@ export default function App() {
     return knownPages.includes(page) ? page : 'top'
   }
   const [activeSection, setActiveSection] = useState(getPageFromHash)
+  const isMobileViewport = useIsMobileViewport()
+  const shouldRenderVideo = !isMobileViewport
 
   useEffect(() => {
     const syncPage = () => setActiveSection(getPageFromHash())
@@ -491,7 +523,8 @@ export default function App() {
 
   return (
     <div className={`portfolio-shell ${activeSection === 'top' ? 'directory-mode' : 'detail-mode'}`}>
-      {activeSection === 'top' && (
+      <div className={`mobile-static-backdrop ${activeSection === 'top' ? 'mobile-static-backdrop-home' : `mobile-static-backdrop-${activeSection}`}`} aria-hidden="true" />
+      {activeSection === 'top' && shouldRenderVideo && (
         <video
           className="home-background-video"
           src={publicAsset('home-background.mp4')}
@@ -499,10 +532,11 @@ export default function App() {
           loop
           muted
           playsInline
+          preload="metadata"
           aria-hidden="true"
         />
       )}
-      {activeSection !== 'top' && (
+      {activeSection !== 'top' && shouldRenderVideo && (
         <video
           key={activeSection}
           className="detail-background-video"
@@ -511,6 +545,7 @@ export default function App() {
           loop
           muted
           playsInline
+          preload="metadata"
           aria-hidden="true"
         />
       )}

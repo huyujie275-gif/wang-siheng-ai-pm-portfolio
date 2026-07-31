@@ -185,6 +185,10 @@ main { position: relative; z-index: 2; min-width: 0; height: 100%; background: #
   filter: saturate(0.92) brightness(0.82);
 }
 
+.mobile-static-backdrop {
+  display: none;
+}
+
 .detail-mode::before {
   content: '';
   position: absolute;
@@ -617,6 +621,399 @@ main { position: relative; z-index: 2; min-width: 0; height: 100%; background: #
   .education-school h3 { font-size: 42px; }
   .learning-grid { grid-template-columns: 1fr; }
   .contact-footer { margin-inline: -22px; padding-inline: 22px; }
+}
+
+@media (max-width: 767px) {
+  html,
+  body,
+  #root {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body {
+    background: #0c1420;
+  }
+
+  .portfolio-shell {
+    width: 100%;
+    min-height: 100svh;
+    height: auto;
+    margin: 0;
+    display: block;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
+    background: #0c1420;
+  }
+
+  .portfolio-shell.directory-mode,
+  .portfolio-shell.detail-mode {
+    background: #0c1420;
+  }
+
+  .mobile-static-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 50% 12%, rgba(255, 255, 255, 0.16), transparent 26%),
+      radial-gradient(circle at 72% 42%, rgba(76, 125, 255, 0.18), transparent 34%),
+      linear-gradient(180deg, rgba(13, 23, 36, 0.92), rgba(16, 26, 40, 0.96));
+  }
+
+  .mobile-static-backdrop-home {
+    background:
+      radial-gradient(circle at 48% 8%, rgba(255, 217, 158, 0.22), transparent 28%),
+      radial-gradient(circle at 76% 36%, rgba(130, 158, 255, 0.14), transparent 34%),
+      linear-gradient(180deg, rgba(15, 23, 35, 0.9), rgba(12, 18, 28, 0.96));
+  }
+
+  .mobile-static-backdrop-advantages {
+    background:
+      radial-gradient(circle at 50% 6%, rgba(101, 197, 255, 0.2), transparent 28%),
+      radial-gradient(circle at 24% 72%, rgba(246, 212, 150, 0.12), transparent 32%),
+      linear-gradient(180deg, rgba(13, 24, 35, 0.92), rgba(17, 20, 29, 0.96));
+  }
+
+  .mobile-static-backdrop-experience {
+    background:
+      radial-gradient(circle at 50% 10%, rgba(86, 187, 255, 0.18), transparent 30%),
+      radial-gradient(circle at 50% 82%, rgba(245, 204, 111, 0.12), transparent 34%),
+      linear-gradient(180deg, rgba(10, 31, 45, 0.93), rgba(10, 18, 28, 0.96));
+  }
+
+  .mobile-static-backdrop-projects {
+    background:
+      radial-gradient(circle at 72% 14%, rgba(255, 238, 204, 0.16), transparent 30%),
+      radial-gradient(circle at 38% 56%, rgba(89, 142, 255, 0.16), transparent 32%),
+      linear-gradient(180deg, rgba(31, 43, 48, 0.93), rgba(12, 20, 28, 0.96));
+  }
+
+  .mobile-static-backdrop-education {
+    background:
+      radial-gradient(circle at 50% 16%, rgba(255, 204, 186, 0.14), transparent 30%),
+      radial-gradient(circle at 72% 68%, rgba(146, 180, 255, 0.16), transparent 34%),
+      linear-gradient(180deg, rgba(40, 55, 72, 0.92), rgba(18, 26, 38, 0.96));
+  }
+
+  .home-background-video,
+  .detail-background-video {
+    display: none;
+  }
+
+  .portfolio-shell.directory-mode::before,
+  .detail-mode::before {
+    position: fixed;
+    background:
+      linear-gradient(180deg, rgba(5, 9, 16, 0.18), rgba(5, 9, 16, 0.42)),
+      linear-gradient(90deg, rgba(5, 9, 16, 0.24), rgba(5, 9, 16, 0.1));
+  }
+
+  .identity-panel {
+    position: relative;
+    top: auto;
+    min-height: auto;
+    height: auto;
+    padding: 28px 22px 22px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+  }
+
+  .identity-main {
+    margin-top: 0;
+  }
+
+  .identity-label {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 11px;
+  }
+
+  .identity-main h1 {
+    margin: 16px 0 10px;
+    font-size: 52px;
+  }
+
+  .identity-role {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .identity-info {
+    margin-top: 22px;
+  }
+
+  .identity-info > div {
+    grid-template-columns: 78px 1fr;
+    padding: 13px 0;
+  }
+
+  .identity-info dt,
+  .identity-info dd {
+    font-size: 14px;
+  }
+
+  .side-index {
+    margin-top: 18px;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
+  }
+
+  .side-index a {
+    padding: 10px 0;
+    font-size: 15px;
+  }
+
+  .side-index a span {
+    font-size: 12px;
+  }
+
+  .availability {
+    margin-top: 18px;
+  }
+
+  main {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .detail-mode main {
+    border-radius: 0;
+  }
+
+  .directory {
+    height: auto;
+    min-height: auto;
+    padding: 30px 22px 48px;
+    overflow: visible;
+  }
+
+  .directory-topline {
+    display: none;
+  }
+
+  .directory-heading {
+    margin-top: 0;
+    gap: 0;
+  }
+
+  .directory-heading > span {
+    display: none;
+  }
+
+  .directory-heading h2 {
+    justify-self: start;
+    text-align: left;
+    max-width: 100%;
+    white-space: normal;
+    font-size: 32px;
+    line-height: 1.18;
+    transform: none;
+  }
+
+  .directory-grid {
+    margin-top: 26px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-bottom: 0;
+  }
+
+  .directory-card,
+  .directory-card:nth-child(n) {
+    --card-y: 0px;
+    height: auto;
+    min-height: 190px;
+    padding: 24px;
+    transform: none;
+    border-radius: 18px;
+  }
+
+  .directory-card:hover,
+  .directory-card:focus-visible {
+    transform: translateY(-4px);
+  }
+
+  .directory-card-copy {
+    transform: none;
+  }
+
+  .directory-card-copy h3 {
+    font-size: 30px;
+  }
+
+  .directory-card-copy p {
+    max-width: 100%;
+    font-size: 13px;
+  }
+
+  .content-section {
+    height: auto;
+    min-height: 100svh;
+    padding: 76px 22px 42px;
+    overflow: visible;
+  }
+
+  .section-kicker {
+    gap: 12px;
+    font-size: 10px;
+  }
+
+  .section-kicker span {
+    width: 32px;
+    height: 32px;
+  }
+
+  .section-kicker button {
+    min-width: 138px;
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+
+  .section-title-row {
+    margin-top: 30px;
+    display: block;
+  }
+
+  .section-title-row h2,
+  .advantages-section .section-title-row h2,
+  .education-section .section-title-row h2 {
+    max-width: 100%;
+    white-space: normal;
+    font-size: clamp(34px, 10vw, 46px);
+    line-height: 1.12;
+  }
+
+  .section-title-row p {
+    display: none;
+  }
+
+  .strength-grid,
+  .project-grid,
+  .learning-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .strength-grid,
+  .project-grid,
+  .experience-list,
+  .education-card {
+    margin-top: 34px;
+  }
+
+  .strength-card,
+  .project-card {
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .strength-card h3 {
+    margin-top: 64px;
+  }
+
+  .experience-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    min-height: auto;
+    padding: 24px;
+  }
+
+  .experience-no,
+  .experience-row time,
+  .experience-copy,
+  .experience-row > strong {
+    grid-column: auto;
+    grid-row: auto;
+    justify-self: start;
+  }
+
+  .project-card-head,
+  .project-results > div {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .project-card-head {
+    align-items: start;
+  }
+
+  .project-results > div {
+    display: grid;
+  }
+
+  .education-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 28px 24px;
+    gap: 28px;
+  }
+
+  .education-school h3 {
+    font-size: clamp(42px, 12vw, 58px);
+  }
+
+  .education-badge {
+    justify-self: start;
+    width: auto;
+    height: auto;
+    display: flex;
+    gap: 14px;
+    text-align: left;
+  }
+
+  .learning-grid {
+    margin-top: 16px;
+  }
+
+  .contact-footer {
+    margin: 42px -22px 0;
+    min-height: 70svh;
+    padding: 86px 22px 52px;
+    gap: 44px;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .footer-message {
+    transform: none;
+  }
+
+  .contact-footer h3 {
+    font-size: clamp(28px, 7.8vw, 38px);
+    line-height: 1.22;
+  }
+
+  .footer-home-button {
+    top: 24px;
+    right: 22px;
+    min-width: 132px;
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+
+  .footer-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 14px;
+    transform: none;
+  }
+
+  .footer-actions .contact-display {
+    width: min(100%, 320px);
+    min-width: 0;
+    padding: 17px 22px;
+    justify-content: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
