@@ -703,7 +703,25 @@ main { position: relative; z-index: 2; min-width: 0; height: 100%; background: #
 
   .home-background-video,
   .detail-background-video {
-    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100svh;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transform: translateZ(0);
+    pointer-events: none;
+  }
+
+  .home-background-video {
+    object-position: center center;
+  }
+
+  .detail-background-video {
+    filter: saturate(0.95) brightness(0.78);
   }
 
   .portfolio-shell.directory-mode::before,
