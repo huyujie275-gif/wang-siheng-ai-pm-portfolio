@@ -549,14 +549,27 @@ export default function App() {
     projects: publicAsset('projects-background.mp4'),
     education: publicAsset('education-background.mp4'),
   }
+  const backgroundPosters = {
+    top: publicAsset('home-background-poster.jpg'),
+    advantages: publicAsset('advantages-background-poster.jpg'),
+    experience: publicAsset('experience-background-poster.jpg'),
+    projects: publicAsset('projects-background-poster.jpg'),
+    education: publicAsset('education-background-poster.jpg'),
+  }
+  const activePoster = backgroundPosters[activeSection] || publicAsset('detail-background-poster.jpg')
 
   return (
     <div className={`portfolio-shell ${activeSection === 'top' ? 'directory-mode' : 'detail-mode'}`}>
-      <div className={`mobile-static-backdrop ${activeSection === 'top' ? 'mobile-static-backdrop-home' : `mobile-static-backdrop-${activeSection}`}`} aria-hidden="true" />
+      <div
+        className={`mobile-static-backdrop ${activeSection === 'top' ? 'mobile-static-backdrop-home' : `mobile-static-backdrop-${activeSection}`}`}
+        style={{ '--mobile-backdrop-image': `url(${activePoster})` }}
+        aria-hidden="true"
+      />
       {activeSection === 'top' && (
         <video
           className="home-background-video"
           src={publicAsset('home-background.mp4')}
+          poster={activePoster}
           autoPlay
           loop
           muted
@@ -583,6 +596,7 @@ export default function App() {
           key={activeSection}
           className="detail-background-video"
           src={detailBackgroundVideos[activeSection] || publicAsset('detail-background.mp4')}
+          poster={activePoster}
           autoPlay
           loop
           muted
