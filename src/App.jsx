@@ -203,6 +203,66 @@ const glowHandlers = {
 
 const publicAsset = (fileName) => `${import.meta.env.BASE_URL}${fileName}`
 
+const prepareBackgroundVideo = (video) => {
+  video.muted = true
+  video.defaultMuted = true
+  video.playsInline = true
+  video.setAttribute('muted', '')
+  video.setAttribute('playsinline', 'true')
+  video.setAttribute('webkit-playsinline', 'true')
+  video.setAttribute('x5-playsinline', 'true')
+  video.setAttribute('x5-video-player-type', 'h5')
+  video.setAttribute('x5-video-player-fullscreen', 'false')
+}
+
+const playBackgroundVideos = () => {
+  if (typeof document === 'undefined') return
+
+  const videos = document.querySelectorAll('.home-background-video, .detail-background-video')
+  videos.forEach((video) => {
+    prepareBackgroundVideo(video)
+    const playTask = video.play?.()
+    if (playTask && typeof playTask.catch === 'function') {
+      playTask.catch(() => {})
+    }
+  })
+}
+
+function useWechatVideoUnlock(activeSection) {
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') {
+      return undefined
+    }
+
+    const run = () => playBackgroundVideos()
+    const handleVisibility = () => {
+      if (!document.hidden) run()
+    }
+
+    const frameId = window.requestAnimationFrame(run)
+    const retryTimers = [
+      window.setTimeout(run, 320),
+      window.setTimeout(run, 1200),
+    ]
+
+    document.addEventListener('WeixinJSBridgeReady', run)
+    document.addEventListener('visibilitychange', handleVisibility)
+    window.addEventListener('pageshow', run)
+    document.addEventListener('touchstart', run, { once: true, passive: true })
+    document.addEventListener('click', run, { once: true })
+
+    return () => {
+      window.cancelAnimationFrame(frameId)
+      retryTimers.forEach((timer) => window.clearTimeout(timer))
+      document.removeEventListener('WeixinJSBridgeReady', run)
+      document.removeEventListener('visibilitychange', handleVisibility)
+      window.removeEventListener('pageshow', run)
+      document.removeEventListener('touchstart', run)
+      document.removeEventListener('click', run)
+    }
+  }, [activeSection])
+}
+
 function CardArtwork({ type }) {
   if (type === 'advantages') {
     return (
@@ -459,6 +519,7 @@ export default function App() {
     return knownPages.includes(page) ? page : 'top'
   }
   const [activeSection, setActiveSection] = useState(getPageFromHash)
+  useWechatVideoUnlock(activeSection)
 
   useEffect(() => {
     const syncPage = () => setActiveSection(getPageFromHash())
@@ -499,8 +560,21 @@ export default function App() {
           autoPlay
           loop
           muted
+          defaultMuted
           playsInline
+          webkit-playsinline="true"
+          x5-playsinline="true"
+          x5-video-player-type="h5"
+          x5-video-player-fullscreen="false"
           preload="auto"
+          onLoadedData={(event) => {
+            prepareBackgroundVideo(event.currentTarget)
+            event.currentTarget.play?.().catch?.(() => {})
+          }}
+          onCanPlay={(event) => {
+            prepareBackgroundVideo(event.currentTarget)
+            event.currentTarget.play?.().catch?.(() => {})
+          }}
           aria-hidden="true"
         />
       )}
@@ -512,8 +586,21 @@ export default function App() {
           autoPlay
           loop
           muted
+          defaultMuted
           playsInline
+          webkit-playsinline="true"
+          x5-playsinline="true"
+          x5-video-player-type="h5"
+          x5-video-player-fullscreen="false"
           preload="auto"
+          onLoadedData={(event) => {
+            prepareBackgroundVideo(event.currentTarget)
+            event.currentTarget.play?.().catch?.(() => {})
+          }}
+          onCanPlay={(event) => {
+            prepareBackgroundVideo(event.currentTarget)
+            event.currentTarget.play?.().catch?.(() => {})
+          }}
           aria-hidden="true"
         />
       )}
