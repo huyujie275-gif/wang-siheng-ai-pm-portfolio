@@ -203,6 +203,38 @@ const glowHandlers = {
 
 const publicAsset = (fileName) => `${import.meta.env.BASE_URL}${fileName}`
 
+const getIsCompactViewport = () => {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false
+  }
+
+  return window.matchMedia('(max-width: 767px)').matches
+}
+
+function useCompactViewport() {
+  const [isCompactViewport, setIsCompactViewport] = useState(getIsCompactViewport)
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return undefined
+    }
+
+    const mediaQuery = window.matchMedia('(max-width: 767px)')
+    const syncViewport = () => setIsCompactViewport(mediaQuery.matches)
+
+    syncViewport()
+    mediaQuery.addEventListener?.('change', syncViewport)
+    mediaQuery.addListener?.(syncViewport)
+
+    return () => {
+      mediaQuery.removeEventListener?.('change', syncViewport)
+      mediaQuery.removeListener?.(syncViewport)
+    }
+  }, [])
+
+  return isCompactViewport
+}
+
 const prepareBackgroundVideo = (video) => {
   video.muted = true
   video.defaultMuted = true
@@ -519,6 +551,7 @@ export default function App() {
     return knownPages.includes(page) ? page : 'top'
   }
   const [activeSection, setActiveSection] = useState(getPageFromHash)
+  const isCompactViewport = useCompactViewport()
   useWechatVideoUnlock(activeSection)
 
   useEffect(() => {
@@ -543,11 +576,14 @@ export default function App() {
     education: <Education onHome={() => navigate('top')} onNext={() => navigate('top')} />,
   }
 
+  const backgroundVideo = (name) => publicAsset(isCompactViewport ? `${name}-mobile.mp4` : `${name}.mp4`)
+  const homeBackgroundVideo = backgroundVideo('home-background')
+  const fallbackDetailBackgroundVideo = backgroundVideo('detail-background')
   const detailBackgroundVideos = {
-    advantages: publicAsset('advantages-background.mp4'),
-    experience: publicAsset('experience-background.mp4'),
-    projects: publicAsset('projects-background.mp4'),
-    education: publicAsset('education-background.mp4'),
+    advantages: backgroundVideo('advantages-background'),
+    experience: backgroundVideo('experience-background'),
+    projects: backgroundVideo('projects-background'),
+    education: backgroundVideo('education-background'),
   }
   const backgroundPosters = {
     top: publicAsset('home-background-poster.jpg'),
@@ -567,8 +603,9 @@ export default function App() {
       />
       {activeSection === 'top' && (
         <video
+          key={`top-${isCompactViewport ? 'mobile' : 'desktop'}`}
           className="home-background-video"
-          src={publicAsset('home-background.mp4')}
+          src={homeBackgroundVideo}
           poster={activePoster}
           autoPlay
           loop
@@ -593,9 +630,9 @@ export default function App() {
       )}
       {activeSection !== 'top' && (
         <video
-          key={activeSection}
+          key={`${activeSection}-${isCompactViewport ? 'mobile' : 'desktop'}`}
           className="detail-background-video"
-          src={detailBackgroundVideos[activeSection] || publicAsset('detail-background.mp4')}
+          src={detailBackgroundVideos[activeSection] || fallbackDetailBackgroundVideo}
           poster={activePoster}
           autoPlay
           loop
